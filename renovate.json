@@ -2,17 +2,11 @@
   "extends": [
     "config:base",
     ":rebaseStalePrs",
-    ":preserveSemverRanges"
+    ":preserveSemverRanges",
+    "github>uPortal-Project/uportal-portlet-parent:fleet"
   ],
   "renovateFork": true,
   "packageRules": [
-    {
-      "matchPackageNames": [
-        "javax.portlet:portlet-api"
-      ],
-      "allowedVersions": "< 3.0",
-      "description": "uPortal runs JSR-286 (Portlet API 2.0). Portlet API 3.x (JSR-362) is a different container contract and is not supported."
-    },
     {
       "matchPackagePrefixes": [
         "org.springframework:",
@@ -28,15 +22,6 @@
       ],
       "enabled": false,
       "description": "Pinned to Hibernate 3.6.x. Hibernate 4+ needs Spring 5+; Hibernate 6+ additionally requires Jakarta EE and Java 17+. Fully disabled (not just allowedVersions) so that Renovate's org.hibernate -> org.hibernate.orm replacement PRs are also suppressed; the allowedVersions constraint alone does not gate replacement update-types."
-    },
-    {
-      "matchPackageNames": [
-        "com.sun.xml.bind:jaxb-impl",
-        "jakarta.xml.bind:jakarta.xml.bind-api",
-        "org.glassfish.jaxb:jaxb-runtime"
-      ],
-      "allowedVersions": "< 3.0",
-      "description": "jaxb-impl 2.x and jakarta.xml.bind-api/jaxb-runtime 2.x are the last releases that preserve the javax.xml.bind.* package namespace. 3+ moves to the jakarta.xml.bind package as part of Jakarta EE 9+, which this portlet is not migrating to yet."
     },
     {
       "matchPackageNames": [
